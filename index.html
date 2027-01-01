@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>זרוק – זורקים, וזה מסתדר לבד</title>
+<meta name="description" content="זרוק: מקום אחד לזרוק תזכורות, משימות ורעיונות בעברית חופשית – והכול מסתדר לבד לפי תאריך וחשיבות.">
+<meta name="theme-color" content="#5b5bf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1020" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="זרוק">
+<meta property="og:title" content="זרוק – זורקים, וזה מסתדר לבד">
+<meta property="og:description" content="תזכורות, משימות ורעיונות – כותבים משפט אחד בעברית, והאפליקציה מסדרת לפי תאריך וחשיבות.">
+<meta property="og:image" content="https://zarok.sites.tab.bot/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://zarok.sites.tab.bot/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app" class="app" aria-live="off">
+  <header class="topbar">
+    <button class="icon-btn" id="btn-menu" aria-label="תפריט"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <div class="hello">
+      <h1 id="greet">שלום</h1>
+      <p id="today-line"></p>
+    </div>
+    <button class="icon-btn" id="btn-search" aria-label="חיפוש"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button>
+  </header>
+
+  <main id="home" class="home">
+    <div id="due-banner" class="due-banner" hidden></div>
+    <section id="hero-wrap" aria-label="מה עכשיו"></section>
+    <div id="sections"></div>
+    <div class="home-spacer"></div>
+  </main>
+
+  <form id="composer" class="composer" autocomplete="off">
+    <div id="chips" class="chips" aria-label="איך זה יישמר"></div>
+    <div class="composer-row">
+      <button type="button" class="mic" id="btn-mic" aria-label="הקלטה קולית"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+      <textarea id="input" rows="1" placeholder="זרוק לכאן כל מה שבראש…" aria-label="מה לזרוק?" enterkeyhint="send" dir="auto"></textarea>
+      <button type="submit" class="send" id="btn-send" aria-label="זרוק" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L3 11l7 2.5L12.5 21z"/><path d="M20 4l-10 9.5"/></svg></button>
+    </div>
+  </form>
+</div>
+
+<div id="sheet-backdrop" class="backdrop" hidden></div>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden><div class="grabber"></div><div id="sheet-body"></div></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="overlay" class="overlay" hidden></div>
+
+<script src="js/parser.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
